@@ -8,7 +8,7 @@ The space has to be divided into parts of required resolution using any meshing 
 
 Both file formats support ASCII and BINARY modes. The BINARY mode can be used for very large mesh files to save space and file input/output time.
 
-In ASCII file formats the percent symbol '%' can be used for commenting. The text after % symbol, in a line, will be ignored.
+In ASCII file formats the percent symbol `%` can be used for commenting. The text after `%` symbol, in a line, will be ignored.
 
 ## File format for ASCII (numbers written as characters):
 ### Structured Mesh
