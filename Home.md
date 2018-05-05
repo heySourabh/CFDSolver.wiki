@@ -21,7 +21,7 @@ In **ASCII** mode, blank lines are ignored.
 ## File format for ASCII (numbers written as characters):
 ### Structured Mesh
 An example of structured mesh is given below.
-```Matlab
+```
 % Mesh description
 dimension = 3  % 1, 2 or 3
 mode = ASCII   % ASCII or BINARY
