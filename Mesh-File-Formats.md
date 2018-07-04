@@ -80,7 +80,7 @@ points = 11
 477.30        743.47        0.0
 500.53        548.01        0.0
 
-cells = 6
+elements = 6
 9    1    2    3    4
 5    4    3    5
 7    3    7    8    11    5
@@ -107,3 +107,5 @@ bfaces = 2
 3    8    9
 3    9    10
 ```
+
+An unstructured mesh with "dimension = 2" implies that the elements two dimensional (like tri, quad, poly). It does not imply that the elements are in x-y plane or even that they are in a single plane.
