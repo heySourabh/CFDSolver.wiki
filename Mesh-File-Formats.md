@@ -10,7 +10,7 @@ xi = 3         % for dimension 1, 2 and 3
 eta = 2        % for dimension 2 and 3
 zeta = 5       % for dimension 3 only
 
-% mesh point co-ordinates below (x y z) 
+% mesh point co-ordinates below (x y z)
 % separated by one or more spaces (delimited using "\\s+").
 1.00000000000000000000    0.49999999999999956000    2.33012701892219360000   
 4.75000000000000000000    0.49999999999999956000    2.33012701892219360000   
@@ -58,4 +58,6 @@ for(xi = 0; xi < 3; xi++) {
 ```
 
 ### Unstructured Mesh
-To be written
+An example of unstructured mesh is given below:
+
+<img src="img/unstructured_2d.png" alt="Unstructured Mesh" width="50%"/>
