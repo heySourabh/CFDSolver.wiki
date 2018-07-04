@@ -61,6 +61,7 @@ for(xi = 0; xi < 3; xi++) {
 An example of unstructured mesh is given below:
 
 <img src="img/unstructured_2d.png" alt="Unstructured Mesh" width="50%"/>
+
 ```
 % Mesh description
 dimension = 2       % 2 or 3
