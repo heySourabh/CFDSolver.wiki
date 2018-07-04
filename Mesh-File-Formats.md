@@ -81,31 +81,31 @@ points = 11
 500.53        548.01        0.0
 
 elements = 6
-9    1    2    3    4
-5    4    3    5
-7    3    7    8    11    5
-9    5    11   8    9
-9    5    9    10   6
-5    4    5    6
+9    0    1   2    3
+5    3    2   4
+7    2    6   7    10    4
+9    4    10  7    8
+9    4    8   9    5
+5    3    4   5
 
 boundaries = 3
 bname = Blue Boundary
 bfaces = 3
-3    1    4
-3    4    5
-3    6    10
+3    0    3
+3    3    5
+3    5    9
 
 bname = Green Boundary
 bfaces = 4
+3    0    1
 3    1    2
-3    2    3
-3    3    7
-3    7    8
+3    2    6
+3    6    7
 
 bname = Red Boundary
 bfaces = 2
+3    7    8
 3    8    9
-3    9    10
 ```
 
 An unstructured mesh with "dimension = 2" implies that the elements are two dimensional (like tri, quad, poly). It does not imply that the elements are in x-y plane or even that they are in a single plane.
