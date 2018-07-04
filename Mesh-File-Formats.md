@@ -64,7 +64,7 @@ An example of unstructured mesh is given below:
 
 ```
 % Mesh description
-dimension = 2       % 2 or 3
+dimension = 2       % 2, 3, hybrid
 mode = ASCII        % ASCII or BINARY
 
 points = 11
