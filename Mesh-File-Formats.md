@@ -61,3 +61,48 @@ for(xi = 0; xi < 3; xi++) {
 An example of unstructured mesh is given below:
 
 <img src="img/unstructured_2d.png" alt="Unstructured Mesh" width="50%"/>
+```
+% Mesh description
+dimension = 2       % 2 or 3
+mode = ASCII        % ASCII or BINARY
+
+points = 11
+222.86        427.14        0.0
+324.26        383.86        0.0
+372.75        432.85        0.0
+229.81        551.54        0.0
+434.37        575.28        0.0
+333.35        732.36        0.0
+458.61        486.89        0.0
+545.48        417.19        0.0
+518.21        661.65        0.0
+477.30        743.47        0.0
+500.53        548.01        0.0
+
+cells = 6
+9    1    2    3    4
+5    4    3    5
+7    3    7    8    11    5
+9    5    11   8    9
+9    5    9    10   6
+5    4    5    6
+
+boundaries = 3
+bname = Blue Boundary
+bfaces = 3
+3    1    4
+3    4    5
+3    6    10
+
+bname = Green Boundary
+bfaces = 4
+3    1    2
+3    2    3
+3    3    7
+3    7    8
+
+bname = Red Boundary
+bfaces = 2
+3    8    9
+3    9    10
+```
