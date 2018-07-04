@@ -28,9 +28,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.4"
-     inkscape:cx="360.93212"
-     inkscape:cy="326.48829"
+     inkscape:zoom="0.98994949"
+     inkscape:cx="289.42258"
+     inkscape:cy="474.06347"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
@@ -363,18 +363,10 @@
            y="818.05347"
            x="260.77734"
            sodipodi:role="line">Quad (9): 4-8-9-5</tspan><tspan
-           id="tspan4251"
+           id="tspan4237"
            y="840.95148"
            x="260.77734"
-           sodipodi:role="line">Tri (5): 3-4-5</tspan><tspan
-           id="tspan4247"
-           y="863.84943"
-           x="260.77734"
-           sodipodi:role="line" /><tspan
-           id="tspan4237"
-           y="886.74744"
-           x="260.77734"
-           sodipodi:role="line" /></text>
+           sodipodi:role="line">Tri (5): 3-4-5</tspan></text>
       <text
          xml:space="preserve"
          style="font-style:normal;font-weight:normal;font-size:18.31839561px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"

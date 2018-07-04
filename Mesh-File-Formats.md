@@ -108,4 +108,4 @@ bfaces = 2
 3    8    9
 ```
 
-An unstructured mesh with "dimension = 2" implies that the elements are two dimensional (like tri, quad, poly). It does not imply that the elements are in x-y plane or even that they are in a single plane.
+An unstructured mesh with "dimension = 2" implies that the elements are two dimensional (like triangle, quad, polygon). It does not imply that the elements are in x-y plane or even that they are in a single plane.
