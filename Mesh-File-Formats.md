@@ -108,4 +108,6 @@ bfaces = 2
 3    8    9
 ```
 
+**Note that the point index starts from '0'**
+
 An unstructured mesh with "dimension = 2" implies that the elements are two dimensional (like triangle, quad, polygon). It does not imply that the elements are in x-y plane or even that they are in a single plane.
