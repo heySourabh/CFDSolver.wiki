@@ -1,0 +1,131 @@
+#LyX 2.1 created this file. For more info see http://www.lyx.org/
+\lyxformat 474
+\begin_document
+\begin_header
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_math auto
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\series bold
+Time Step Calculation
+\end_layout
+
+\begin_layout Standard
+The time step value is stored in each cell which is used by the time integrator
+ for updating the values of the cell.
+ In case of local time stepping the time-step value may be different in
+ each cell.
+ In case of global time stepping the time-step value is same in all the
+ cells.
+ The time step for each cell is calculated by using the following formula.
+\begin_inset Formula 
+\[
+\Delta t=\frac{\text{volume of the cell}}{{\displaystyle \sum_{faces}}\text{area}_{face}\times(\text{max absolute eigenvalue})_{face}}
+\]
+
+\end_inset
+
+This is a conservative estimation of the possible time step to satisfy the
+ Courant-Fredrich-Lewy stability criteria.
+ Therefore even for a explicit time integrator a Courant number of slightly
+ larger than 1 will be stable.
+ In this formula the value of volume of the cell and area of faces are available
+, as it is calculated during initialization of the mesh.
+ The eigenvalues at the face will be dependent on the current solution.
+ Since a face has two cells (left and right) we need to consider both the
+ states.
+ Given the governing equations and the two states, we will have two values
+ of maximum absolute eigenvalues normal to the face.
+ The larger of the two values is used in the formula.
+\end_layout
+
+\begin_layout Standard
+In the algorithm it is assumed that the boundary ghost cells are updated,
+ therefore the average values for the left and right states for all the
+ faces are available.
+ We can iterate through the cells and for each cell iterate through the
+ faces to calculate the maximum absolute eigenvalues.
+ However, doing this is inefficient as the face eigenvalues for each face
+ is calculated twice.
+ Therefore, a variable for saving the eigenvalue is introduced in the Face
+ class which saves the normal maximum eigenvalue for that face.
+ So in the improved algorithm, we iterate through all the faces (including
+ boundary faces) once and save the eigenvalues.
+ Then the saved eigenvalues are used for calculation of the time-step.
+\end_layout
+
+\begin_layout Standard
+Two implementations for time step calculation are provided.
+ The LocalTimeStep class and the GlobalTimeStep class.
+ The LocalTimeStep class saves a different time step value for each cell
+ and multiplies it with the Courant number (scaling factor).
+ The GlobalTimeStep class saves the same value of time-step in each of the
+ cell by using the minimum time-step value in the mesh.
+\end_layout
+
+\end_body
+\end_document
