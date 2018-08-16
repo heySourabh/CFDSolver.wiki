@@ -755,7 +755,15 @@ Let us start with calculation of derivative with respect to
 , 
 \begin_inset Formula 
 \[
-\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\iiintop_{V}\frac{\partial f}{\partial x}dV=\frac{1}{\text{volume}}\iiintop_{V}\nabla\cdot\left(f,0,0\right)dV=\frac{1}{\text{volume}}\iintop_{A}\left(f,0,0\right)\cdot\hat{n}\,dA
+\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\iiintop_{V}\frac{\partial f}{\partial x}dV=\frac{1}{\text{volume}}\iiintop_{V}\nabla\cdot\left(f,0,0\right)dV
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\iintop_{A}\left(f,0,0\right)\cdot\hat{n}\,dA
 \]
 
 \end_inset

@@ -224,3 +224,65 @@ The weights may be chosen based on inverse distance as,
 ![](https://latex.codecogs.com/gif.latex?w_%7Bn%7D%3D%5Cfrac%7B1%7D%7B%5CDelta%20r_%7Bn%7D%7D%5C%20.)
 
 The rest of the formulation remains the same as above.
+
+### Green-Gauss method for calculation of solution gradient
+Another popular method for calculation of gradients is the Green-Gauss
+method. In this method the Gauss divergence theorem is used to obtain
+an average gradient in the given region (cell in our case). We are
+interested in calculation of gradient at the centroid, which is equal
+to the average value of the gradient in the cell (assuming linear
+distribution) as per the definition of centroid.
+
+![](https://latex.codecogs.com/gif.latex?%5Cleft.%5Cnabla%20f%5Cright%7C_%7Bi%7D%3D%5Cleft%28%5Cleft.%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%5Cright%7C_%7Bi%7D%2C%5Cleft.%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20y%7D%5Cright%7C_%7Bi%7D%2C%5Cleft.%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20z%7D%5Cright%7C_%7Bi%7D%5Cright%29%3D%5Cleft%28%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%2C%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20y%7D%7D%2C%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20z%7D%7D%5Cright%29%5C%20.)
+
+Let us start with calculation of derivative with respect to ![](https://latex.codecogs.com/gif.latex?x),
+
+![](https://latex.codecogs.com/gif.latex?%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Ciiint_%7BV%7D%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7DdV%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Ciiint_%7BV%7D%5Cnabla%5Ccdot%5Cleft%28f%2C0%2C0%5Cright%29dV)
+
+
+![](https://latex.codecogs.com/gif.latex?%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Ciint_%7BA%7D%5Cleft%28f%2C0%2C0%5Cright%29%5Ccdot%5Chat%7Bn%7D%5C%2CdA)
+
+where, ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bn%7D%3D%5Cleft%28n_%7Bx%7D%2Cn_%7By%7D%2Cn_%7Bz%7D%5Cright%29) is a unit normal
+at the faces of the cell. Using the dot product, therefore we get,
+
+![](https://latex.codecogs.com/gif.latex?%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Ciint_%7BA%7Df%5C%2Cn_%7Bx%7DdA%5C%20.)
+
+Since ![](https://latex.codecogs.com/gif.latex?n_%7Bx%7D) is constant for a given face we can carryout a discrete
+integration over ![](https://latex.codecogs.com/gif.latex?N_%7Bf%7D) faces,
+
+![](https://latex.codecogs.com/gif.latex?%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Csum_%7Bn%3D1%7D%5E%7BN_%7Bf%7D%7Dn_%7Bxn%7D%5Ciint_%7BA_%7Bn%7D%7Df%5C%2CdA%5C%20.)
+
+
+![](https://latex.codecogs.com/gif.latex?%5Cboxed%7B%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20x%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Csum_%7Bn%3D1%7D%5E%7BN_%7Bf%7D%7D%5Ctext%7BArea%7D_%7Bn%7D%5C%20n_%7Bxn%7D%5Cbar%7Bf%7D_%7Bn%7D%7D%5C%20%3B%5Cqquad%5Cqquad%5Cbar%7Bf%7D_%7Bn%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7BArea%7D_%7Bn%7D%7D%5Ciint_%7BA_%7Bn%7D%7Df%5C%2CdA%5C%20%2C)
+
+where, ![](https://latex.codecogs.com/gif.latex?n_%7Bxn%7D) is the x-component of unit-normal of the ![](https://latex.codecogs.com/gif.latex?n%5E%7B%5Ctext%7Bth%7D%7D)
+face, ![](https://latex.codecogs.com/gif.latex?%5Cbar%7Bf%7D_%7Bn%7D) is the average value of ![](https://latex.codecogs.com/gif.latex?f) over face ![](https://latex.codecogs.com/gif.latex?n).
+Similarly,
+
+![](https://latex.codecogs.com/gif.latex?%5Cboxed%7B%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20y%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Csum_%7Bn%3D1%7D%5E%7BN_%7Bf%7D%7D%5Ctext%7BArea%7D_%7Bn%7D%5C%20n_%7Byn%7D%5Cbar%7Bf%7D_%7Bn%7D%7D)
+
+and
+
+![](https://latex.codecogs.com/gif.latex?%5Cboxed%7B%5Coverline%7B%5Cfrac%7B%5Cpartial%20f%7D%7B%5Cpartial%20z%7D%7D%3D%5Cfrac%7B1%7D%7B%5Ctext%7Bvolume%7D%7D%5Csum_%7Bn%3D1%7D%5E%7BN_%7Bf%7D%7D%5Ctext%7BArea%7D_%7Bn%7D%5C%20n_%7Bzn%7D%5Cbar%7Bf%7D_%7Bn%7D%7D%5C%20.)
+
+
+Assuming a linear distribution of ![](https://latex.codecogs.com/gif.latex?f) over the face, the average
+for the face will be equal to the value at the centroid. The ![](https://latex.codecogs.com/gif.latex?%5Cbar%7Bf%7D)
+therefore can be calculated by estimating the value of ![](https://latex.codecogs.com/gif.latex?f) at the
+centroid. The value at the face nodes can be first approximated and
+then the value at the centroid can be estimated by weighing the node
+values based on the distance of node from the face centroid.
+
+Consider a node with ![](https://latex.codecogs.com/gif.latex?N_%7Bc%7D) number of surrounding cells. The value
+of ![](https://latex.codecogs.com/gif.latex?f) at such a node can be approximated by using distance weighted
+average as,
+
+![](https://latex.codecogs.com/gif.latex?f%3D%5Csum_%7Bn%3D1%7D%5E%7BN_%7Bc%7D%7Dw_%7Bn%7Df_%7Bn%7D)
+
+where ![](https://latex.codecogs.com/gif.latex?w_%7Bn%7D%3D%5Chat%7Bw%7D_%7Bn%7D/%5Csum_%7Bm%3D1%7D%5E%7BN_%7Bc%7D%7D%5Chat%7Bw%7D_%7Bm%7D), ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bw%7D_%7Bn%7D%3D1/%5CDelta%20r_%7Bn%7D),
+![](https://latex.codecogs.com/gif.latex?%5CDelta%20r_%7Bn%7D%3D%5Csqrt%7B%5CDelta%20x_%7Bn%7D%5E%7B2%7D&plus;%5CDelta%20y_%7Bn%7D%5E%7B2%7D&plus;%5CDelta%20z_%7Bn%7D%5E%7B2%7D%7D)
+is the distance between the node and the centroid of the ![](https://latex.codecogs.com/gif.latex?n%5E%7B%5Ctext%7Bth%7D%7D)
+neighbor. ![](https://latex.codecogs.com/gif.latex?f_%7Bn%7D) is the function value at the centroid of the neighbor
+cell. After calculation of the node values of a face, the face centroid
+value can be approximated by distance weighted average of node values
+of the face.

@@ -822,7 +822,7 @@ where,
  Similarly, 
 \begin_inset Formula 
 \[
-\overline{\frac{\partial f}{\partial y}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{yn}\bar{f}_{n}
+\boxed{\overline{\frac{\partial f}{\partial y}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{yn}\bar{f}_{n}}
 \]
 
 \end_inset
@@ -830,7 +830,7 @@ where,
 and 
 \begin_inset Formula 
 \[
-\overline{\frac{\partial f}{\partial z}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{zn}\bar{f}_{n}\ .
+\boxed{\overline{\frac{\partial f}{\partial z}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{zn}\bar{f}_{n}}\ .
 \]
 
 \end_inset
