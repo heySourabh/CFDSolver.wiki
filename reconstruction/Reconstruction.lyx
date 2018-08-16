@@ -547,7 +547,15 @@ C=\min\left(\Delta r_{n}\right);\qquad\Delta r_{n}=\sqrt{\Delta x_{n}^{2}+\Delta
 
 \end_inset
 
+A limitation of the above method is that it can only be used for calculation
+ of gradients for 2D and 3D.
+ It cannot be used for 1D unless we explicitly remove the columns from matrix
+ 
+\begin_inset Formula $A$
+\end_inset
 
+.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -629,6 +637,271 @@ D=a_{11}\left(a_{22}\,a_{33}-a_{23}^{2}\right)-a_{12}\left(a_{12}\,a_{33}-a_{13}
 \begin_layout Standard
 The influence of the further away cells can be reduced by using weights
  based on inverse of distance.
+ The weighted system can be defined by modifying 
+\begin_inset Formula $A$
+\end_inset
+
+ and 
+\begin_inset Formula $\Delta f$
+\end_inset
+
+ as,
+\begin_inset Formula 
+\[
+\begin{array}{c}
+\underbrace{\left[\begin{array}{cccc}
+w_{1} & 0 & \dots & 0\\
+0 & w_{2} & \dots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \dots & w_{N}
+\end{array}\right]\left[\begin{array}{ccc}
+\Delta x_{1} & \Delta y_{1} & \Delta z_{1}\\
+\Delta x_{2} & \Delta y_{2} & \Delta z_{2}\\
+\vdots & \vdots & \vdots\\
+\Delta x_{N} & \Delta y_{N} & \Delta z_{N}
+\end{array}\right]}\\
+A
+\end{array}\begin{array}{c}
+\underbrace{\left[\begin{array}{c}
+\left.\frac{\partial f}{\partial x}\right|_{i}\\
+\left.\frac{\partial f}{\partial y}\right|_{i}\\
+\left.\frac{\partial f}{\partial z}\right|_{i}
+\end{array}\right]}\\
+df
+\end{array}=\begin{array}{c}
+\underbrace{\left[\begin{array}{cccc}
+w_{1} & 0 & \dots & 0\\
+0 & w_{2} & \dots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \dots & w_{N}
+\end{array}\right]\left[\begin{array}{c}
+\Delta f_{1}\\
+\Delta f_{2}\\
+\vdots\\
+\Delta f_{N}
+\end{array}\right]}\\
+\Delta f
+\end{array}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\begin{array}{c}
+\underbrace{\left[\begin{array}{ccc}
+w_{1}\,\Delta x_{1} & w_{1}\,\Delta y_{1} & w_{1}\,\Delta z_{1}\\
+w_{2}\,\Delta x_{2} & w_{2}\,\Delta y_{2} & w_{2}\,\Delta z_{2}\\
+\vdots & \vdots & \vdots\\
+w_{N}\,\Delta x_{N} & w_{N}\,\Delta y_{N} & w_{N}\,\Delta z_{N}
+\end{array}\right]}\\
+A
+\end{array}\begin{array}{c}
+\underbrace{\left[\begin{array}{c}
+\left.\frac{\partial f}{\partial x}\right|_{i}\\
+\left.\frac{\partial f}{\partial y}\right|_{i}\\
+\left.\frac{\partial f}{\partial z}\right|_{i}
+\end{array}\right]}\\
+df
+\end{array}=\begin{array}{c}
+\underbrace{\left[\begin{array}{c}
+w_{1}\,\Delta f_{1}\\
+w_{2}\,\Delta f_{2}\\
+\vdots\\
+w_{N}\,\Delta f_{N}
+\end{array}\right]}\\
+\Delta f
+\end{array}
+\]
+
+\end_inset
+
+The weights may be chosen based on inverse distance as,
+\begin_inset Formula 
+\[
+w_{n}=\frac{1}{\Delta r_{n}}\ .
+\]
+
+\end_inset
+
+The rest of the formulation remains the same as above.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Green Gauss method for calculation of solution gradient
+\end_layout
+
+\begin_layout Standard
+Another popular method for calculation of gradients is the Green-Gauss method.
+ In this method the Gauss divergence theorem is used to obtain an average
+ gradient in the given region (cell in our case).
+ We are interested in calculation of gradient at the centroid, which is
+ equal to the average value of the gradient in the cell (assuming linear
+ distribution) as per the definition of centroid.
+\begin_inset Formula 
+\[
+\left.\nabla f\right|_{i}=\left(\left.\frac{\partial f}{\partial x}\right|_{i},\left.\frac{\partial f}{\partial y}\right|_{i},\left.\frac{\partial f}{\partial z}\right|_{i}\right)=\left(\overline{\frac{\partial f}{\partial x}},\overline{\frac{\partial f}{\partial y}},\overline{\frac{\partial f}{\partial z}}\right)\ .
+\]
+
+\end_inset
+
+Let us start with calculation of derivative with respect to 
+\begin_inset Formula $x$
+\end_inset
+
+, 
+\begin_inset Formula 
+\[
+\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\iiintop_{V}\frac{\partial f}{\partial x}dV=\frac{1}{\text{volume}}\iiintop_{V}\nabla\cdot\left(f,0,0\right)dV=\frac{1}{\text{volume}}\iintop_{A}\left(f,0,0\right)\cdot\hat{n}\,dA
+\]
+
+\end_inset
+
+where, 
+\begin_inset Formula $\hat{n}=\left(n_{x},n_{y},n_{z}\right)$
+\end_inset
+
+ is a unit normal at the faces of the cell.
+ Using the dot product, therefore we get,
+\begin_inset Formula 
+\[
+\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\iintop_{A}f\,n_{x}dA\ .
+\]
+
+\end_inset
+
+Since 
+\begin_inset Formula $n_{x}$
+\end_inset
+
+ is constant for a given face we can carryout a discrete integration over
+ 
+\begin_inset Formula $N_{f}$
+\end_inset
+
+ faces,
+\begin_inset Formula 
+\[
+\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}n_{xn}\iintop_{A_{n}}f\,dA\ .
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\boxed{\overline{\frac{\partial f}{\partial x}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{xn}\bar{f}_{n}}\ ;\qquad\qquad\bar{f}_{n}=\frac{1}{\text{Area}_{n}}\iintop_{A_{n}}f\,dA\ ,
+\]
+
+\end_inset
+
+where, 
+\begin_inset Formula $n_{xn}$
+\end_inset
+
+ is the x-component of unit-normal of the 
+\begin_inset Formula $n^{\text{th}}$
+\end_inset
+
+ face, 
+\begin_inset Formula $\bar{f}_{n}$
+\end_inset
+
+ is the average value of 
+\begin_inset Formula $f$
+\end_inset
+
+ over face 
+\begin_inset Formula $n$
+\end_inset
+
+.
+ Similarly, 
+\begin_inset Formula 
+\[
+\boxed{\overline{\frac{\partial f}{\partial y}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{yn}\bar{f}_{n}}
+\]
+
+\end_inset
+
+and 
+\begin_inset Formula 
+\[
+\boxed{\overline{\frac{\partial f}{\partial z}}=\frac{1}{\text{volume}}\sum_{n=1}^{N_{f}}\text{Area}_{n}\ n_{zn}\bar{f}_{n}}\ .
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Assuming a linear distribution of 
+\begin_inset Formula $f$
+\end_inset
+
+ over the face, the average for the face will be equal to the value at the
+ centroid.
+ The 
+\begin_inset Formula $\bar{f}$
+\end_inset
+
+ therefore can be calculated by estimating the value of 
+\begin_inset Formula $f$
+\end_inset
+
+ at the centroid.
+ The value at the face nodes can be first approximated and then the value
+ at the centroid can be estimated by weighing the node values based on the
+ distance of node from the face centroid.
+\end_layout
+
+\begin_layout Standard
+Consider a node with 
+\begin_inset Formula $N_{c}$
+\end_inset
+
+ number of surrounding cells.
+ The value of 
+\begin_inset Formula $f$
+\end_inset
+
+ at such a node can be approximated by using distance weighted average as,
+\begin_inset Formula 
+\[
+f=\sum_{n=1}^{N_{c}}w_{n}f_{n}
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $w_{n}=\hat{w}_{n}/\sum_{m=1}^{N_{c}}\hat{w}_{m}$
+\end_inset
+
+, 
+\begin_inset Formula $\hat{w}_{n}=1/\Delta r_{n}$
+\end_inset
+
+, 
+\begin_inset Formula $\Delta r_{n}=\sqrt{\Delta x_{n}^{2}+\Delta y_{n}^{2}+\Delta z_{n}^{2}}$
+\end_inset
+
+ is the distance between the node and the centroid of the 
+\begin_inset Formula $n^{\text{th}}$
+\end_inset
+
+ neighbor.
+ 
+\begin_inset Formula $f_{n}$
+\end_inset
+
+ is the function value at the centroid of the neighbor cell.
+ After calculation of the node values of a face, the face centroid value
+ can be approximated by distance weighted average of node values of the
+ face.
 \end_layout
 
 \end_body
