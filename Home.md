@@ -18,7 +18,7 @@ In **ASCII** mode, the percent symbol `%` can be used for commenting. The text a
 
 In **ASCII** mode, blank lines are ignored.
 
-Results of lid-driven cavity (Re=100):
+Results of lid-driven cavity (Re=100) - Plotted using Paraview:
 - 2 dimensional structured mesh (32x32)
 ![](img/li_driven_cavity_2d.png)
 
