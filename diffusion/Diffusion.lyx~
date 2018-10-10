@@ -1,0 +1,803 @@
+#LyX 2.1 created this file. For more info see http://www.lyx.org/
+\lyxformat 474
+\begin_document
+\begin_header
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_math auto
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 2cm
+\topmargin 2cm
+\rightmargin 2cm
+\bottommargin 2cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\series bold
+Finite volume discretization for diffusion flux
+\end_layout
+
+\begin_layout Standard
+The partial differential governing equations only with the pseudo-time derivativ
+e and the diffusion term can be written as,
+\begin_inset Formula 
+\[
+\frac{\partial\mathbf{U}}{\partial\tau}=\frac{\partial\mathbf{F}_{D}}{\partial x}+\frac{\partial\mathbf{G}_{D}}{\partial y}+\frac{\partial\mathbf{H}_{D}}{\partial z}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Integrating over an arbitrary finite volume 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ we get,
+\begin_inset Formula 
+\[
+\iiint_{\Omega}\frac{\partial\mathbf{U}}{\partial\tau}\ d\Omega=\iiint_{\Omega}\left(\frac{\partial\mathbf{F}_{D}}{\partial x}+\frac{\partial\mathbf{G}_{D}}{\partial y}+\frac{\partial\mathbf{H}_{D}}{\partial z}\right)\ d\Omega
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here, 
+\begin_inset Formula $\mathbf{U}$
+\end_inset
+
+ is a vector of unknown variables (also called conservative variables),
+ 
+\begin_inset Formula $\mathbf{F}$
+\end_inset
+
+, 
+\begin_inset Formula $\mathbf{G}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mathbf{H}$
+\end_inset
+
+ are flux vectors.
+ To simplify things, let us start by looking at one equation at a time,
+ instead of the complete vector.
+ Finally we will again apply the concepts learned to the complete vector
+ of variables to obtain expressions for the original system of equations.
+ So, let us rewrite the integral for for a single equation.
+\begin_inset Formula 
+\[
+\iiint_{\Omega}\frac{\partial\phi}{\partial\tau}\ d\Omega=\iiint_{\Omega}\left(\frac{\partial f_{D}}{\partial x}+\frac{\partial g_{D}}{\partial y}+\frac{\partial h_{D}}{\partial z}\right)\ d\Omega
+\]
+
+\end_inset
+
+where, 
+\begin_inset Formula $\phi$
+\end_inset
+
+, 
+\begin_inset Formula $f$
+\end_inset
+
+, 
+\begin_inset Formula $g$
+\end_inset
+
+, 
+\begin_inset Formula $h$
+\end_inset
+
+ are scalars.
+ Since the volume is not changing over the pseudo-time, we can move the
+ integral inside the derivative to obtain,
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial}{\partial\tau}\iiint_{\Omega}\phi\ d\Omega=\iiint_{\Omega}\left(\frac{\partial f_{D}}{\partial x}+\frac{\partial g_{D}}{\partial y}+\frac{\partial h_{D}}{\partial z}\right)\ d\Omega\label{eq:scalar-eqn-1}
+\end{equation}
+
+\end_inset
+
+ The average of a continuous function inside an arbitrary volume 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ can be defined as,
+\begin_inset Formula 
+\[
+\bar{\phi}=\frac{1}{\Omega}\iiint_{\Omega}u\ d\Omega
+\]
+
+\end_inset
+
+which can be rewritten as,
+\begin_inset Formula 
+\[
+\bar{\phi}\Omega=\iiint_{\Omega}u\ d\Omega\ .
+\]
+
+\end_inset
+
+Substituting this in equation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:scalar-eqn-1"
+
+\end_inset
+
+ we get,
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\iiint_{\Omega}\left(\frac{\partial f_{D}}{\partial x}+\frac{\partial g_{D}}{\partial y}+\frac{\partial h_{D}}{\partial z}\right)\ d\Omega
+\]
+
+\end_inset
+
+Further, using the Gauss-Divergence theorem we can convert the volume integrals
+ to surface integrals over the enclosing surfaces.
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\iiint_{\Omega}\left(\frac{\partial f_{D}}{\partial x}+\frac{\partial g_{D}}{\partial y}+\frac{\partial h_{D}}{\partial z}\right)\ d\Omega
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\iiint_{\Omega}\nabla\cdot\left(f_{D},g_{D},h_{D}\right)\ d\Omega
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\iint_{A}\left(f_{D},g_{D},h_{D}\right)\cdot\hat{n}\ dA
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\iint_{A}\left(f_{D}n_{x}+g_{D}n_{y}+h_{D}n_{z}\right)\ dA
+\]
+
+\end_inset
+
+where, 
+\begin_inset Formula $\hat{n}=\left(n_{x},n_{y},n_{z}\right)$
+\end_inset
+
+ is the normal pointing outward (from the volume) at the surface element
+ 
+\begin_inset Formula $dA$
+\end_inset
+
+ and 
+\begin_inset Formula $A$
+\end_inset
+
+ is the surface enclosing the volume 
+\begin_inset Formula $\Omega$
+\end_inset
+
+.
+ Now the problem is reduced to integration of the continuous functions 
+\begin_inset Formula $f_{D}n_{x}$
+\end_inset
+
+, 
+\begin_inset Formula $g_{D}n_{y}$
+\end_inset
+
+ and 
+\begin_inset Formula $h_{D}n_{z}$
+\end_inset
+
+ over the enclosing surface.
+\end_layout
+
+\begin_layout Standard
+In case of a volume made up of 
+\begin_inset Formula $N$
+\end_inset
+
+ enclosing surfaces 
+\begin_inset Formula $A_{i}$
+\end_inset
+
+ with 
+\begin_inset Formula $\left(i=1\ldots N\right)$
+\end_inset
+
+ we can add up the integrals over each of the surfaces to obtain,
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\sum_{i=1}^{N}\iint_{A_{i}}\left(f_{D}n_{xi}+g_{D}n_{yi}+h_{D}n_{zi}\right)\ dA\ .
+\]
+
+\end_inset
+
+So the equation simplifies to,
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\sum_{i=1}^{N}\left(\widehat{f_{D}n_{xi}}+\widehat{g_{D}n_{yi}}+\widehat{h_{D}n_{zi}}\right)A_{i}
+\]
+
+\end_inset
+
+where, the quantity
+\begin_inset Formula 
+\[
+\widehat{\left(\bullet\right)}=\frac{1}{A}\iint_{A}\left(\bullet\right)\ dA
+\]
+
+\end_inset
+
+is the average over the surface.
+ Furthermore, if the surfaces enclosing the volume are planar (linear),
+ then 
+\begin_inset Formula $\hat{n}$
+\end_inset
+
+ is constant for each surface.
+ We can therefore pull out 
+\begin_inset Formula $\hat{n}$
+\end_inset
+
+ from the integral to obtain the following simplified expression,
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\sum_{i=1}^{N}\left(\widehat{f_{D}}n_{xi}+\widehat{g_{D}}n_{yi}+\widehat{h_{D}}n_{zi}\right)A_{i}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{equation}
+\Omega\frac{\partial\bar{\phi}}{\partial\tau}=\sum_{i=1}^{N}A_{i}\,\hat{n}_{i}\cdot\left(\widehat{f_{D}},\widehat{g_{D}},\widehat{h_{D}}\right)\label{eq:discretized-fv-scalar}
+\end{equation}
+
+\end_inset
+
+Well, up until now we haven't done anything specific to diffusion flux,
+ other then using the subscript 
+\begin_inset Formula $D$
+\end_inset
+
+.
+ In fact the exact same procedure is followed for finite volume discretization
+ of convective terms.
+ This is the point in derivation where the procedure for calculation of
+ convective and diffusion flux differs.
+ Let us now look at the evaluation of diffusion flux.
+\end_layout
+
+\begin_layout Standard
+The diffusion flux consists of partial derivatives of some physical properties
+ 
+\begin_inset Formula $\psi\left(\phi\right)$
+\end_inset
+
+ with respect to space.
+ For example the Navier-Stokes equations require derivatives of velocity
+ with respect to 
+\begin_inset Formula $x$
+\end_inset
+
+, 
+\begin_inset Formula $y$
+\end_inset
+
+ and 
+\begin_inset Formula $z$
+\end_inset
+
+.
+ Since the evolution equation in time is with respect to the variable 
+\begin_inset Formula $\phi$
+\end_inset
+
+, all we have is the distribution of average values 
+\begin_inset Formula $\bar{\phi}$
+\end_inset
+
+ in each cell.
+ So some how we need to relate the distribution of 
+\begin_inset Formula $\bar{\phi}$
+\end_inset
+
+ to derivatives of 
+\begin_inset Formula $\psi$
+\end_inset
+
+.
+ To put it in perspective of Navier-Stokes equation, we have distribution
+ of conservative variables 
+\begin_inset Formula $\left(\overline{\rho},\overline{\rho u},\overline{\rho v},\overline{\rho w},\overline{\rho E}\right)$
+\end_inset
+
+ and we need to calculate space derivatives of velocity components 
+\begin_inset Formula $\left(u,v,w\right)$
+\end_inset
+
+ at the cell faces.
+\end_layout
+
+\begin_layout Standard
+Let us assume that we have calculated the gradients of all the conservative
+ variables at the faces, using the least-square or the Green-Gauss method.
+ The problem then reduces to relating the partial derivatives of 
+\begin_inset Formula $\phi$
+\end_inset
+
+ to partial derivatives of 
+\begin_inset Formula $\psi$
+\end_inset
+
+,.
+ Using the chain rule, we can write,
+\begin_inset Formula 
+\[
+\frac{\partial\psi}{\partial x}=\frac{\partial\psi}{\partial\phi}\frac{\partial\phi}{\partial x};\quad\frac{\partial\psi}{\partial y}=\frac{\partial\psi}{\partial\phi}\frac{\partial\phi}{\partial y};\quad\frac{\partial\psi}{\partial z}=\frac{\partial\psi}{\partial\phi}\frac{\partial\phi}{\partial z}
+\]
+
+\end_inset
+
+In general, when we have a system of equations, we will have a vector of
+ conservative variables 
+\begin_inset Formula $\mathbf{U}=\left(\phi_{1},\phi_{2},\ldots,\phi_{m}\right)$
+\end_inset
+
+ and their derivatives.
+ We need to calculate the derivatives of 
+\begin_inset Formula $\left(\psi_{1},\psi_{2},\ldots,\psi_{p}\right)$
+\end_inset
+
+.
+ Hence the chain rule for 
+\begin_inset Formula $\psi_{1}$
+\end_inset
+
+ will produce,
+\begin_inset Formula 
+\begin{eqnarray*}
+\frac{\partial\psi_{1}}{\partial x} & = & \frac{\partial\psi_{1}}{\partial\phi_{1}}\frac{\partial\phi_{1}}{\partial x}+\frac{\partial\psi_{1}}{\partial\phi_{2}}\frac{\partial\phi_{2}}{\partial x}+\ldots+\frac{\partial\psi_{1}}{\partial\phi_{m}}\frac{\partial\phi_{m}}{\partial x};\\
+\frac{\partial\psi_{1}}{\partial y} & = & \frac{\partial\psi_{1}}{\partial\phi_{1}}\frac{\partial\phi_{1}}{\partial y}+\frac{\partial\psi_{1}}{\partial\phi_{2}}\frac{\partial\phi_{2}}{\partial y}+\ldots+\frac{\partial\psi_{1}}{\partial\phi_{m}}\frac{\partial\phi_{m}}{\partial y};\\
+\frac{\partial\psi_{1}}{\partial z} & = & \frac{\partial\psi_{1}}{\partial\phi_{1}}\frac{\partial\phi_{1}}{\partial z}+\frac{\partial\psi_{1}}{\partial\phi_{2}}\frac{\partial\phi_{2}}{\partial z}+\ldots+\frac{\partial\psi_{1}}{\partial\phi_{m}}\frac{\partial\phi_{m}}{\partial z}\ .
+\end{eqnarray*}
+
+\end_inset
+
+Writing all the derivatives in a matrix form,
+\begin_inset Formula 
+\[
+\underbrace{\left[\begin{array}{ccc}
+\partial\psi_{1}/\partial x & \partial\psi_{1}/\partial y & \partial\psi_{1}/\partial z\\
+\partial\psi_{2}/\partial x & \partial\psi_{2}/\partial y & \partial\psi_{2}/\partial z\\
+\vdots & \vdots & \vdots\\
+\partial\psi_{p}/\partial x & \partial\psi_{p}/\partial y & \partial\psi_{p}/\partial z
+\end{array}\right]}_{\Delta\psi}=\underbrace{\left[\begin{array}{cccc}
+\partial\psi_{1}/\partial\phi_{1} & \partial\psi_{1}/\partial\phi_{2} & \ldots & \partial\psi_{1}/\partial\phi_{m}\\
+\partial\psi_{2}/\partial\phi_{1} & \partial\psi_{2}/\partial\phi_{2} & \ldots & \partial\psi_{2}/\partial\phi_{m}\\
+\vdots & \vdots & \ddots & \vdots\\
+\partial\psi_{p}/\partial\phi_{1} & \partial\psi_{p}/\partial\phi_{2} & \ldots & \partial\psi_{p}/\partial\phi_{m}
+\end{array}\right]}_{\mathbf{J}}\underbrace{\left[\begin{array}{ccc}
+\partial\phi_{1}/\partial x & \partial\phi_{1}/\partial y & \partial\phi_{1}/\partial z\\
+\partial\phi_{2}/\partial x & \partial\phi_{2}/\partial y & \partial\phi_{2}/\partial z\\
+\vdots & \vdots & \vdots\\
+\partial\phi_{m}/\partial x & \partial\phi_{m}/\partial y & \partial\phi_{m}/\partial z
+\end{array}\right]}_{\Delta\phi}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\underbrace{\left[\begin{array}{c}
+\nabla\psi_{1}\\
+\nabla\psi_{2}\\
+\vdots\\
+\nabla\psi_{p}
+\end{array}\right]}_{\Delta\psi}=\underbrace{\left[\begin{array}{cccc}
+\partial\psi_{1}/\partial\phi_{1} & \partial\psi_{1}/\partial\phi_{2} & \ldots & \partial\psi_{1}/\partial\phi_{m}\\
+\partial\psi_{2}/\partial\phi_{1} & \partial\psi_{2}/\partial\phi_{2} & \ldots & \partial\psi_{2}/\partial\phi_{m}\\
+\vdots & \vdots & \ddots & \vdots\\
+\partial\psi_{p}/\partial\phi_{1} & \partial\psi_{p}/\partial\phi_{2} & \ldots & \partial\psi_{p}/\partial\phi_{m}
+\end{array}\right]}_{\mathbf{J}}\underbrace{\left[\begin{array}{c}
+\nabla\phi_{1}\\
+\nabla\phi_{2}\\
+\vdots\\
+\nabla\phi_{m}
+\end{array}\right]}_{\Delta\phi}
+\]
+
+\end_inset
+
+where, 
+\begin_inset Formula $\nabla$
+\end_inset
+
+ is a gradient operator, 
+\begin_inset Formula $\Delta\phi$
+\end_inset
+
+ and 
+\begin_inset Formula $\Delta\phi$
+\end_inset
+
+ are matrices with gradients written as rows.
+ 
+\begin_inset Formula $\mathbf{J}$
+\end_inset
+
+ is known as the Jacobian matrix.
+ Here, since the function 
+\begin_inset Formula $\psi\left(\phi\right)$
+\end_inset
+
+ is known for a governing equation the Jacobian can be calculated.
+\end_layout
+
+\begin_layout Standard
+Now that we have all the required derivatives, let us now substitute them
+ in the finite volume discretized form
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:discretized-fv-scalar"
+
+\end_inset
+
+ to obtain the time evolution equation with diffusion term.
+ First let us write the equations for a system of governing equations explicitly.
+\begin_inset Formula 
+\[
+\Omega\frac{\partial\bar{u}}{\partial\tau}=\sum_{i=1}^{N}A_{i}\,\hat{n}_{i}\cdot\left(\widehat{f_{D}},\widehat{g_{D}},\widehat{h_{D}}\right)
+\]
+
+\end_inset
+
+which, for a system of PDE, becomes
+\begin_inset Formula 
+\begin{equation}
+\Omega\frac{\partial\bar{\mathbf{U}}}{\partial\tau}=\sum_{i=1}^{N}A_{i}\,\hat{n}_{i}\cdot\left(\widehat{\mathbf{F}_{D}},\widehat{\mathbf{G}_{D}},\widehat{\mathbf{H}_{D}}\right)\label{eq:fv-system}
+\end{equation}
+
+\end_inset
+
+With the derivatives known the diffusion vectors can be written as functions,
+\begin_inset Formula 
+\[
+\mathbf{F}_{D}=\mathbf{F}_{D}\left(\Delta\psi,\mathbf{U}\right)=\mathbf{F}_{D}\left(\mathbf{J}\Delta\phi,\mathbf{U}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{G}_{D}=\mathbf{G}_{D}\left(\Delta\psi,\mathbf{U}\right)=\mathbf{G}_{D}\left(\mathbf{J}\Delta\phi,\mathbf{U}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{H}_{D}=\mathbf{H}_{D}\left(\Delta\psi,\mathbf{U}\right)=\mathbf{H}_{D}\left(\mathbf{J}\Delta\phi,\mathbf{U}\right)
+\]
+
+\end_inset
+
+If we assume a linear distribution of variables locally, then the average
+ is same as the value at the centroid of the face.
+ Therefore, we can evaluate the gradients 
+\begin_inset Formula $\nabla\phi$
+\end_inset
+
+ and 
+\begin_inset Formula $\mathbf{U}$
+\end_inset
+
+ at the centroid of the faces and substitute in equation 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "eq:fv-system"
+
+\end_inset
+
+ to obtain the required evolution equation for diffusion.
+ 
+\end_layout
+
+\begin_layout Standard
+Let us take an example of Navier-Stokes equations and derive the flux vectors
+ and Jacobian.
+ The time derivative and the diffusion vector of the Navier-Stokes equations
+ can be written as,
+\begin_inset Formula 
+\[
+\frac{\partial\mathbf{U}}{\partial\tau}=\frac{\partial\mathbf{F}_{D}}{\partial x}+\frac{\partial\mathbf{G}_{D}}{\partial y}+\frac{\partial\mathbf{H}_{D}}{\partial z}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{U}=\left[\begin{array}{c}
+\rho\\
+\rho u\\
+\rho v\\
+\rho w\\
+\rho E
+\end{array}\right];\quad\mathbf{F}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{xx}\\
+\tau_{xy}\\
+\tau_{xz}\\
+\Theta_{x}
+\end{array}\right];\quad\mathbf{G}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{yx}\\
+\tau_{yy}\\
+\tau_{yz}\\
+\Theta_{y}
+\end{array}\right];\quad\mathbf{H}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{zx}\\
+\tau_{zy}\\
+\tau_{zz}\\
+\Theta_{z}
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\tau_{xx}=2\mu\frac{\partial u}{\partial x}+\lambda\ \nabla\cdot\vec{V};\quad\tau_{yy}=2\mu\frac{\partial v}{\partial y}+\lambda\ \nabla\cdot\vec{V};\quad\tau_{zz}=2\mu\frac{\partial w}{\partial z}+\lambda\ \nabla\cdot\vec{V}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\tau_{xy}=\tau_{yx}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right);\quad\tau_{xz}=\tau_{zx}=\mu\left(\frac{\partial u}{\partial z}+\frac{\partial w}{\partial x}\right);\quad\tau_{yz}=\tau_{zy}=\mu\left(\frac{\partial v}{\partial z}+\frac{\partial w}{\partial y}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\lambda=-\frac{2}{3}\mu;\quad\nabla\cdot\vec{V}=\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Theta_{x}=u\tau_{xx}+v\tau_{xy}+w\tau_{xz}+k\frac{\partial T}{\partial x}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Theta_{y}=u\tau_{yx}+v\tau_{yy}+w\tau_{yz}+k\frac{\partial T}{\partial y}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Theta_{z}=u\tau_{zx}+v\tau_{zy}+w\tau_{zz}+k\frac{\partial T}{\partial z}
+\]
+
+\end_inset
+
+We need to calculate the spatial derivatives of variables 
+\begin_inset Formula $\left(u,v,w,T\right)$
+\end_inset
+
+ and we know the distribution of variables 
+\begin_inset Formula $\left(\rho,\rho u,\rho v,\rho w,\rho E\right)=\left(\phi_{1},\phi_{2},\phi_{3},\phi_{4},\phi_{5}\right)$
+\end_inset
+
+.
+ To calculate the partial derivatives we need to first calculate the Jacobian.
+ We start by writing the dependent variables in terms of conservative variables.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+u=\frac{\phi_{2}}{\phi_{1}};\quad v=\frac{\phi_{3}}{\phi_{1}};\quad w=\frac{\phi_{4}}{\phi_{1}};
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\phi_{5}=\rho E=\phi_{1}\left(c_{v}T+\frac{\left(\phi_{2}/\phi_{1}\right)^{2}+\left(\phi_{3}/\phi_{1}\right)^{2}+\left(\phi_{4}/\phi_{1}\right)^{2}}{2}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+T=\frac{\phi_{5}}{\phi_{1}c_{v}}-\frac{\left(\phi_{2}/\phi_{1}\right)^{2}+\left(\phi_{3}/\phi_{1}\right)^{2}+\left(\phi_{4}/\phi_{1}\right)^{2}}{2c_{v}}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+T=\frac{2\phi_{1}\phi_{5}-\phi_{2}^{2}-\phi_{3}^{2}-\phi_{4}^{2}}{2c_{v}\phi_{1}^{2}}
+\]
+
+\end_inset
+
+Calculating the Jacobian results in,
+\begin_inset Formula 
+\[
+\mathbf{J}=\left[\begin{array}{ccccc}
+-\frac{u}{\rho} & \frac{1}{\rho} & 0 & 0 & 0\\
+\\
+-\frac{v}{\rho} & 0 & \frac{1}{\rho} & 0 & 0\\
+\\
+-\frac{w}{\rho} & 0 & 0 & \frac{1}{\rho} & 0\\
+\\
+\frac{u^{2}+v^{2}+w^{2}-2c_{v}T}{2c_{v}\rho} & -\frac{u}{c_{v}\rho} & -\frac{v}{c_{v}\rho} & -\frac{w}{c_{v}\rho} & \frac{1}{c_{v}\rho}
+\end{array}\right]
+\]
+
+\end_inset
+
+We can therefore calculate the required gradients as,
+\begin_inset Formula 
+\[
+\left[\begin{array}{c}
+\nabla u\\
+\\
+\nabla v\\
+\\
+\nabla w\\
+\\
+\nabla T
+\end{array}\right]=\left[\begin{array}{ccccc}
+-\frac{u}{\rho} & \frac{1}{\rho} & 0 & 0 & 0\\
+\\
+-\frac{v}{\rho} & 0 & \frac{1}{\rho} & 0 & 0\\
+\\
+-\frac{w}{\rho} & 0 & 0 & \frac{1}{\rho} & 0\\
+\\
+\frac{u^{2}+v^{2}+w^{2}-2c_{v}T}{2c_{v}\rho} & -\frac{u}{c_{v}\rho} & -\frac{v}{c_{v}\rho} & -\frac{w}{c_{v}\rho} & \frac{1}{c_{v}\rho}
+\end{array}\right]\left[\begin{array}{c}
+\nabla\rho\\
+\nabla\left(\rho u\right)\\
+\nabla\left(\rho v\right)\\
+\nabla\left(\rho w\right)\\
+\nabla\left(\rho E\right)
+\end{array}\right]
+\]
+
+\end_inset
+
+Let us write this explicitly,
+\begin_inset Formula 
+\[
+\nabla u=-\frac{u}{\rho}\ \nabla\rho+\frac{1}{\rho}\ \nabla\left(\rho u\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\nabla v=-\frac{v}{\rho}\ \nabla\rho+\frac{1}{\rho}\ \nabla\left(\rho v\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\nabla w=-\frac{w}{\rho}\ \nabla\rho+\frac{1}{\rho}\ \nabla\left(\rho w\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\nabla T=\frac{u^{2}+v^{2}+w^{2}-2c_{v}T}{2c_{v}\rho}\nabla\rho-\frac{u}{c_{v}\rho}\nabla\left(\rho u\right)-\frac{v}{c_{v}\rho}\nabla\left(\rho v\right)-\frac{w}{c_{v}\rho}\nabla\left(\rho w\right)+\frac{1}{c_{v}\rho}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

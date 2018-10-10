@@ -18,6 +18,14 @@ In **ASCII** mode, the percent symbol `%` can be used for commenting. The text a
 
 In **ASCII** mode, blank lines are ignored.
 
+Results of lid-driven cavity (Re=100):
+- 2 dimensional structured mesh (32x32)
+![](img/li_driven_cavity_2d.png)
+
+- 3 dimensional structured mesh (32x32x32)
+![](img/li_driven_cavity_3d.png)
+
+
 ## Read Further:
 [Mesh File Formats](https://github.com/heySourabh/CFDSolver/wiki/Mesh-File-Formats)<br>
 [Solver Details](https://github.com/heySourabh/CFDSolver/wiki/About-the-Solver)
