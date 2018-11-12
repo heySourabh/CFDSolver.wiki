@@ -27,7 +27,7 @@ Results of lid-driven cavity (Re=100) - Plotted using Paraview:
 
 Animation of vortex shedding in wake of a cylinder:
  - Re: 120
- ![](img/snapshot_flow_over_cylinder.png)
+ [![](img/snapshot_flow_over_cylinder.png)](https://youtu.be/Y4dijdfzkU8)
 
 ## Read Further:
 [Mesh File Formats](https://github.com/heySourabh/CFDSolver/wiki/Mesh-File-Formats)<br>
