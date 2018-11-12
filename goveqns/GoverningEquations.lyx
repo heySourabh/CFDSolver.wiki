@@ -1494,5 +1494,313 @@ The required gradients are
  variables.
 \end_layout
 
+\begin_layout Section
+Incompressible flow equations using artificial compressibility formulation
+ and volume fraction function for tracking an interface
+\end_layout
+
+\begin_layout Standard
+These set of equations can be used for solving two-phase flow problems with
+ two different fluids.
+ We will consider that the flow is without any heat transfer.
+ Therefore the governing equations have terms,
+\begin_inset Formula 
+\[
+\mathbf{W}=\left[\begin{array}{c}
+0\\
+\rho\,u\\
+\rho\,v\\
+\rho\,w\\
+C
+\end{array}\right];\quad\mathbf{U}=\left[\begin{array}{c}
+p/\left(\rho\beta\right)\\
+\rho\,u\\
+\rho\,v\\
+\rho\,w\\
+C
+\end{array}\right];\quad\mathbf{F}_{C}=\left[\begin{array}{c}
+u\\
+\rho\,u^{2}+p\\
+\rho\,uv\\
+\rho\,uw\\
+u\,C
+\end{array}\right];\quad\mathbf{G}_{C}=\left[\begin{array}{c}
+v\\
+\rho\,uv\\
+\rho\,v^{2}+p\\
+\rho\,vw\\
+v\,C
+\end{array}\right];\quad\mathbf{H}_{C}=\left[\begin{array}{c}
+w\\
+\rho\,uw\\
+\rho\,vw\\
+\rho\,w^{2}+p\\
+w\,C
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{F}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{xx}\\
+\tau_{xy}\\
+\tau_{xz}
+\end{array}\right];\quad\mathbf{G}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{yx}\\
+\tau_{yy}\\
+\tau_{yz}
+\end{array}\right];\quad\mathbf{H}_{D}=\left[\begin{array}{c}
+0\\
+\tau_{zx}\\
+\tau_{zy}\\
+\tau_{zz}
+\end{array}\right];\quad\mathbf{S}=\left[\begin{array}{c}
+0\\
+g_{x}\\
+g_{y}\\
+g_{z}
+\end{array}\right]
+\]
+
+\end_inset
+
+with,
+\begin_inset Formula 
+\[
+\tau_{xx}=2\mu\left(\frac{\partial u}{\partial x}\right);\quad\tau_{yy}=2\mu\left(\frac{\partial v}{\partial y}\right);\tau_{zz}=2\mu\left(\frac{\partial w}{\partial z}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\tau_{xy}=\tau_{yx}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right);\quad\tau_{xz}=\tau_{zx}=\mu\left(\frac{\partial u}{\partial z}+\frac{\partial w}{\partial x}\right);\quad\tau_{yz}=\tau_{zy}=\mu\left(\frac{\partial v}{\partial z}+\frac{\partial w}{\partial y}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\rho=\rho_{1}C+\rho_{2}\left(1-C\right)=C\left(\rho_{1}-\rho_{2}\right)+\rho_{2}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mu=\mu_{1}C+\mu_{2}\left(1-C\right)==C\left(\mu_{1}-\mu_{2}\right)+\mu_{2}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\lambda_{Fc}=\left[\begin{array}{c}
+u-a_{u}\\
+u\\
+u\\
+u+a_{u}
+\end{array}\right];\quad\lambda_{Gc}=\left[\begin{array}{c}
+v-a_{v}\\
+v\\
+v\\
+v+a_{v}
+\end{array}\right];\quad\lambda_{Hc}=\left[\begin{array}{c}
+w-a_{w}\\
+w\\
+w\\
+w+a_{w}
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+a_{u}=\sqrt{u^{2}+\beta};\quad a_{v}=\sqrt{v^{2}+\beta};\quad a_{w}=\sqrt{w^{2}+\beta}
+\]
+
+\end_inset
+
+The eigenvalues of 
+\begin_inset Formula $\partial\left(\left(\mathbf{F}_{C},\mathbf{G}_{C},\mathbf{H}_{C}\right)\cdot\hat{n}\right)/\partial\mathbf{U}$
+\end_inset
+
+ are
+\begin_inset Formula 
+\[
+\lambda=\left[Vp-\sqrt{V_{p}^{2}+\beta},\ V_{p},\ V_{p},\ Vp+\sqrt{V_{p}^{2}+\beta}\right]
+\]
+
+\end_inset
+
+with the projected velocity 
+\begin_inset Formula 
+\[
+V_{p}=\vec{V}\cdot\hat{n}=u\,n_{x}+v\,n_{y}+w\,n_{z}\ .
+\]
+
+\end_inset
+
+The required gradients are 
+\begin_inset Formula $\nabla u,\nabla v,\nabla w$
+\end_inset
+
+.
+ We know the gradients of the conservative variables, 
+\begin_inset Formula $\nabla U_{1},\nabla U_{2},\nabla U_{3},\nabla U_{4},\nabla U_{5}$
+\end_inset
+
+.
+ Let us start by writing 
+\begin_inset Formula $u,v,w$
+\end_inset
+
+ in terms of 
+\begin_inset Formula $\left(U_{1},U_{2},U_{3},U_{4},U_{5}\right)$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+U_{1}=p/\left(\rho\beta\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+U_{2}=\rho u\implies u=U_{2}/\rho\left(C\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+U_{3}=\rho v\implies v=U_{3}/\rho\left(C\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+U_{4}=\rho w\implies w=U_{4}/\rho\left(C\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+U_{5}=C
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\frac{\partial u}{\partial x}=\frac{\partial u}{\partial U_{1}}\frac{\partial U_{1}}{\partial x}+\frac{\partial u}{\partial U_{2}}\frac{\partial U_{2}}{\partial x}+\frac{\partial u}{\partial U_{3}}\frac{\partial U_{3}}{\partial x}+\frac{\partial u}{\partial U_{4}}\frac{\partial U_{4}}{\partial x}+\frac{\partial u}{\partial U_{5}}\frac{\partial U_{5}}{\partial x}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial u}{\partial x}=0\frac{\partial U_{1}}{\partial x}+\frac{1}{\rho}\frac{\partial U_{2}}{\partial x}+0\frac{\partial U_{3}}{\partial x}+0\frac{\partial U_{4}}{\partial x}+-\frac{U_{2}}{\rho^{2}}\frac{\partial\rho\left(U_{5}\right)}{\partial U_{5}}\frac{\partial u}{\partial U_{5}}\frac{\partial U_{5}}{\partial x}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial u}{\partial x}=\frac{1}{\rho}\frac{\partial U_{2}}{\partial x}-\frac{\rho u}{\rho^{2}}\left(\rho_{1}-\rho_{2}\right)\frac{\partial u}{\partial U_{5}}\frac{\partial U_{5}}{\partial x}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\frac{\partial u}{\partial x}=\frac{1}{\rho}\frac{\partial U_{2}}{\partial x}-\frac{u}{\rho}\left(\rho_{1}-\rho_{2}\right)\frac{\partial u}{\partial U_{5}}\frac{\partial U_{5}}{\partial x}
+\]
+
+\end_inset
+
+We can therefore write the complete system as,
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\left[\begin{array}{c}
+\nabla u\\
+\nabla v\\
+\nabla w
+\end{array}\right]=\left[\begin{array}{ccccc}
+\partial u/\partial U_{1} & \partial u/\partial U_{2} & \partial u/\partial U_{3} & \partial u/\partial U_{4} & \partial u/\partial U_{5}\\
+\\
+\partial v/\partial U_{1} & \partial v/\partial U_{2} & \partial v/\partial U_{3} & \partial v/\partial U_{4} & \partial v/\partial U_{5}\\
+\\
+\partial w/\partial U_{1} & \partial w/\partial U_{2} & \partial w/\partial U_{3} & \partial w/\partial U_{4} & \partial w/\partial U_{5}
+\end{array}\right]\left[\begin{array}{c}
+\nabla U_{1}\\
+\nabla U_{2}\\
+\nabla U_{3}\\
+\nabla U_{4}\\
+\nabla U_{5}
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\left[\begin{array}{c}
+\nabla u\\
+\nabla v\\
+\nabla w
+\end{array}\right]=\left[\begin{array}{ccccc}
+0 & 1/\rho & 0 & 0 & -\left(\rho_{1}-\rho_{2}\right)u/\rho\\
+\\
+0 & 0 & 1/\rho & 0 & -\left(\rho_{1}-\rho_{2}\right)v/\rho\\
+\\
+0 & 0 & 0 & 1/\rho & -\left(\rho_{1}-\rho_{2}\right)w/\rho
+\end{array}\right]\left[\begin{array}{c}
+\nabla U_{1}\\
+\nabla U_{2}\\
+\nabla U_{3}\\
+\nabla U_{4}\\
+\nabla U_{5}
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
 \end_body
 \end_document
