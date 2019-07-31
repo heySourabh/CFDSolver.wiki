@@ -51,7 +51,7 @@ for(xi = 0; xi < 3; xi++) {
             double x = x(xi, eta, zeta);
             double y = y(xi, eta, zeta);
             double z = z(xi, eta, zeta);
-            System.out.printf("%-20.15f %-20.15f %-20.15f\n", x, y, z);
+            printf("%-20.15f %-20.15f %-20.15f\n", x, y, z);
         }
     }
 }

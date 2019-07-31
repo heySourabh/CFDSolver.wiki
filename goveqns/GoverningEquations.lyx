@@ -151,6 +151,241 @@ a_{z}\end{array}\right]
 \end_layout
 
 \begin_layout Section
+Volume of fluid advection with a non-uniform velocity field
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\mathbf{W}=\left[\begin{array}{c}
+u\\
+v\\
+w\\
+C
+\end{array}\right];\quad\mathbf{U}=\left[\begin{array}{c}
+u\\
+v\\
+w\\
+C
+\end{array}\right];\quad\mathbf{F}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+u\,C
+\end{array}\right];\quad\mathbf{G}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+v\,C
+\end{array}\right];\quad\mathbf{H}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+w\,C
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{F}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+0
+\end{array}\right];\quad\mathbf{G}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+0
+\end{array}\right];\quad\mathbf{H}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+0
+\end{array}\right];\quad\mathbf{S}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+0
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\lambda_{Fc}=\left[0,0,0,u\right];\quad\lambda_{Gc}=\left[0,0,0,v\right];\quad\lambda_{Hc}=\left[0,0,0,w\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Volume of fluid advection with a non-uniform velocity field and interface
+ compression
+\end_layout
+
+\begin_layout Standard
+The volume fraction equation with compression can be written as,
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\nabla\cdot\left(C\,\vec{V}\right)=-\nabla\cdot\left[\alpha\left(1-\alpha\right)\mathbf{n}-D\left(\nabla\alpha\cdot\mathbf{n}\right)\mathbf{n}\right]
+\]
+
+\end_inset
+
+where,
+\begin_inset Formula 
+\[
+\mathbf{n}=\frac{\nabla\alpha}{\left|\nabla\alpha\right|}
+\]
+
+\end_inset
+
+with 
+\begin_inset Formula 
+\[
+\left|\nabla\alpha\right|=\sqrt{\nabla\alpha\cdot\nabla\alpha}=\sqrt{\left(\frac{\partial\alpha}{\partial x}\right)^{2}+\left(\frac{\partial\alpha}{\partial y}\right)^{2}+\left(\frac{\partial\alpha}{\partial z}\right)^{2}}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\frac{\partial\left(C\,u\right)}{\partial x}+\frac{\partial\left(C\,v\right)}{\partial y}+\frac{\partial\left(C\,w\right)}{\partial z}=-\nabla\cdot\left(\left[\alpha\left(1-\alpha\right)-D\left(\frac{\nabla\alpha\cdot\nabla\alpha}{\left|\nabla\alpha\right|}\right)\right]\frac{\nabla\alpha}{\left|\nabla\alpha\right|}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\frac{\partial\left(C\,u\right)}{\partial x}+\frac{\partial\left(C\,v\right)}{\partial y}+\frac{\partial\left(C\,w\right)}{\partial z}=-\nabla\cdot\left(\left[\alpha\left(1-\alpha\right)-D\left|\nabla\alpha\right|\right]\frac{\nabla\alpha}{\left|\nabla\alpha\right|}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\frac{\partial\left(C\,u\right)}{\partial x}+\frac{\partial\left(C\,v\right)}{\partial y}+\frac{\partial\left(C\,w\right)}{\partial z}=-\nabla\cdot\left(\left[\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}-D\right]\nabla\alpha\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\frac{\partial\left(C\,u\right)}{\partial x}+\frac{\partial\left(C\,v\right)}{\partial y}+\frac{\partial\left(C\,w\right)}{\partial z}=-\left(\frac{\partial}{\partial x}\left[\left(\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}-D\right)\frac{\partial\alpha}{\partial x}\right]+\frac{\partial}{\partial y}\left[\left(\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}-D\right)\frac{\partial\alpha}{\partial y}\right]+\frac{\partial}{\partial z}\left[\left(\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}-D\right)\frac{\partial\alpha}{\partial z}\right]\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{\partial C}{\partial t}+\frac{\partial C}{\partial\tau}+\frac{\partial\left(C\,u\right)}{\partial x}+\frac{\partial\left(C\,v\right)}{\partial y}+\frac{\partial\left(C\,w\right)}{\partial z}=\frac{\partial}{\partial x}\left[\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial x}\right]+\frac{\partial}{\partial y}\left[\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial y}\right]+\frac{\partial}{\partial z}\left[\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial z}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{W}=\left[\begin{array}{c}
+u\\
+v\\
+w\\
+C\\
+\alpha
+\end{array}\right];\quad\mathbf{U}=\left[\begin{array}{c}
+u\\
+v\\
+w\\
+C\\
+\alpha
+\end{array}\right];\quad\mathbf{F}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+C\,u\\
+0
+\end{array}\right];\quad\mathbf{G}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+C\,v\\
+0
+\end{array}\right];\quad\mathbf{H}_{C}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+C\,w\\
+0
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\mathbf{F}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial x}\\
+0
+\end{array}\right];\quad\mathbf{G}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial y}\\
+0
+\end{array}\right];\quad\mathbf{H}_{D}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+\left(D-\frac{\alpha\left(1-\alpha\right)}{\left|\nabla\alpha\right|}\right)\frac{\partial\alpha}{\partial z}\\
+0
+\end{array}\right];\quad\mathbf{S}=\left[\begin{array}{c}
+0\\
+0\\
+0\\
+0\\
+0
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+D=0.5\Omega^{1/3}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\lambda_{Fc}=\left[0,0,0,0,0,u\right];\quad\lambda_{Gc}=\left[0,0,0,0,0,v\right];\quad\lambda_{Hc}=\left[0,0,0,0,0,w\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 Scalar diffusion
 \end_layout
 
