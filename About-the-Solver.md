@@ -1,4 +1,8 @@
 # About the Solver
+
+Most of the details are presented in our paper:  
+[Computers & Fluids, Volume 244, 15 August 2022, 105570](https://doi.org/10.1016/j.compfluid.2022.105570)
+
 ## Time step calculation
 
 The time step value is stored in each cell which is used by the time
