@@ -11,7 +11,9 @@ stepping the time-step value may be different in each cell. In case
 of global time stepping the time-step value is same in all the cells.
 The time step for each cell is calculated by using the following formula.
 
-![](https://latex.codecogs.com/gif.latex?%5CDelta%20t%3D%5Cfrac%7B%5Ctext%7Bvolume%20of%20the%20cell%7D%7D%7B%7B%5Cdisplaystyle%20%5Csum_%7Bfaces%7D%7D%5Ctext%7Barea%7D_%7Bface%7D%5Ctimes%28%5Ctext%7Bmax%20absolute%20eigenvalue%7D%29_%7Bface%7D%7D)
+$$
+\Delta t = \frac{\text{volume of the cell}}{\displaystyle\sum_{faces} \text{area}_{face} \times \left( \text{max absolute eigenvalue} \right) _{face} }
+$$
 
 This is a conservative estimation of the possible time step to satisfy
 the Courant-Fredrich-Lewy stability criteria. Therefore, even for a
