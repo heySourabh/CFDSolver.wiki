@@ -2,9 +2,11 @@
 
 This software is designed to solve a class of system of Partial Differential Equations (PDE) similar to transient Navier-Stokes equations in fluid dynamics. The generic form of such a PDE can be written as:
 
-![](https://latex.codecogs.com/gif.latex?%5Cfrac%7B%5Cpartial%20W%7D%7B%5Cpartial%20t%7D&plus;%5Cfrac%7B%5Cpartial%20F_%7BC%7D%7D%7B%5Cpartial%20x%7D&plus;%5Cfrac%7B%5Cpartial%20G_%7BC%7D%7D%7B%5Cpartial%20y%7D&plus;%5Cfrac%7B%5Cpartial%20H_%7BC%7D%7D%7B%5Cpartial%20z%7D%3D%5Cfrac%7B%5Cpartial%20F_%7BD%7D%7D%7B%5Cpartial%20x%7D&plus;%5Cfrac%7B%5Cpartial%20G_%7BD%7D%7D%7B%5Cpartial%20y%7D&plus;%5Cfrac%7B%5Cpartial%20H_%7BD%7D%7D%7B%5Cpartial%20z%7D&plus;S)
+$$
+\frac{\partial W}{\partial t}+\frac{\partial F_{C}}{\partial x}+\frac{\partial G_{C}}{\partial y}+\frac{\partial H_{C}}{\partial z}=\frac{\partial F_{D}}{\partial x}+\frac{\partial G_{D}}{\partial y}+\frac{\partial H_{D}}{\partial z}+S
+$$
 
-Here, ![](https://latex.codecogs.com/gif.latex?W) is the unknown variable vector; ![](https://latex.codecogs.com/gif.latex?F_C), ![](https://latex.codecogs.com/gif.latex?G_C), ![](https://latex.codecogs.com/gif.latex?H_C) are the convective flux vectors; ![](https://latex.codecogs.com/gif.latex?F_D), ![](https://latex.codecogs.com/gif.latex?G_D), ![](https://latex.codecogs.com/gif.latex?H_D) are the diffusive flux vectors; ![](https://latex.codecogs.com/gif.latex?S) is the source vector. ![](https://latex.codecogs.com/gif.latex?t) is the time variable; ![](https://latex.codecogs.com/gif.latex?x), ![](https://latex.codecogs.com/gif.latex?y), ![](https://latex.codecogs.com/gif.latex?z) are the space variables.
+Here, $W$ is the unknown variable vector; $F_C$, $G_C$, $H_C$ are the convective flux vectors; $F_D$, $G_D$, $H_D$ are the diffusive flux vectors; $S$ is the source vector. $t$ is the time variable; $x$, $y$, $z$ are the space variables.
 
 The space has to be divided into parts of required resolution using any meshing software and then converted to the native mesh format. Two mesh file formats are supported.
 1. Structured mesh (1D, 2D and 3D) with file extension `.cfds`
